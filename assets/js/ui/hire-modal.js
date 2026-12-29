@@ -3,20 +3,25 @@ import { API_BASE } from '../config.js';
 const modal = document.getElementById('hire-modal');
 const form = document.getElementById('hire-form');
 const errorEl = document.getElementById('hire-form-error');
-const titleEl = document.getElementById('hire-modal-title');
+const textEl = document.getElementById('hire-text');
+const introText = textEl.textContent;
 const submitBtn = form?.querySelector('button[type="submit"]');
 
 function openModal() {
-  if (titleEl) titleEl.textContent = 'Hire me';
-  modal.hidden = false;
-  document.body.classList.add('hire-modal-open');
-  form?.querySelector('select[name="projectType"]')?.focus();
+  form.hidden = false;
+  textEl.textContent = introText;
+  modal.showModal();
 }
 
 function closeModal() {
-  modal.hidden = true;
-  document.body.classList.remove('hire-modal-open');
+  modal.close();
   hideError();
+}
+
+function showThanks() {
+  form.reset();
+  form.hidden = true;
+  textEl.textContent = 'Thanks! I got your request and will reply soon.';
 }
 
 function hideError() {
@@ -73,26 +78,14 @@ async function submitHire(values) {
   return data;
 }
 
-document.querySelectorAll('[data-hire-mode]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const mode = btn.dataset.hireMode || 'hire';
-    if (mode === 'discuss') {
-      window.location.href = './chats.html';
-      return;
-    }
-    openModal();
-  });
+document.querySelector('[data-hire-mode="hire"]').addEventListener('click', openModal);
+modal.querySelector('[data-hire-close]').addEventListener('click', closeModal);
+// Everything around the window is the dialog itself.
+modal.addEventListener('click', event => {
+  if (event.target === modal) closeModal();
 });
 
-modal?.querySelectorAll('[data-hire-close]').forEach((el) => {
-  el.addEventListener('click', closeModal);
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
-});
-
-form?.addEventListener('submit', async (e) => {
+form?.addEventListener('submit', async e => {
   e.preventDefault();
   hideError();
   const values = getFormData();
@@ -105,14 +98,12 @@ form?.addEventListener('submit', async (e) => {
   const prev = submitBtn?.textContent;
   if (submitBtn) {
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
+    submitBtn.textContent = 'Sending...';
   }
 
   try {
     await submitHire(values);
-    closeModal();
-    form.reset();
-    alert('Thanks — I got your request and will reply soon.');
+    showThanks();
   } catch (err) {
     showError(err.message || 'Could not send. Try again later.');
   } finally {

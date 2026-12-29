@@ -1,41 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-side="white">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Discuss · mntbliss</title>
+  <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Yusei+Magic&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="stylesheet" href="assets/css/discuss.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+  <script src="./assets/js/ui/side.js"></script>
 </head>
-<body class="discuss-page">
-  <main class="discuss-shell">
-    <a class="discuss-back" href="./index.html">← Portfolio</a>
-    <h1>Discuss</h1>
-    <p class="discuss-lead">Continue a chat with your access code, or start a new one.</p>
+<body>
+  <canvas class="board" id="board" aria-hidden="true"></canvas>
 
-    <form id="chats-open-form" class="discuss-card" novalidate>
+  <header class="window bar">
+    <a class="logo" href="./index.html">mntbliss</a>
+    <nav aria-label="page">
+      <a href="./index.html">me</a>
+      <a href="./index.html#projects">projects</a>
+      <a href="./chats.html" aria-current="true">chats</a>
+    </nav>
+    <div class="bar-end">
+      <time id="clock"></time>
+      <button type="button" class="side-button" id="side-button" aria-label="switch sides" title="switch sides">
+        <svg viewBox="0 0 45 45" aria-hidden="true"><path d="M11.5 40v-3.2c0-1.3.9-2.4 2.2-2.7.5-6.1 7.8-8.3 8.6-14.3-1.9 1.5-4 2.5-6.3 3.1-1.1 1.7-2.7 2.7-4.5 2.3-2.4-.6-3.9-2.6-3.4-4.8 1.1-4.6 3.8-6.5 5.6-10.2.4-1.7 1.3-3.1 2.6-4.2l.6-3.8 3.8 3c9.5.3 15.3 8.2 15.3 19.2 0 3.4-.5 6.6-1.3 9.7 1.4.2 2.4 1.3 2.4 2.7V40z" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="discuss-shell">
+    <form id="chats-open-form" class="window discuss-card active" novalidate>
+      <h1>Discuss</h1>
+      <p class="discuss-lead">Continue a chat with your access code, or start a new one.</p>
       <label for="chats-code">Access code</label>
       <input id="chats-code" name="accessCode" type="text" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" required />
       <p class="hire-form-error" id="chats-error" hidden></p>
-      <div class="chats-actions">
-        <button type="submit" class="hire-btn hire-btn-primary">Open chat</button>
-        <button type="button" id="chats-start" class="hire-btn hire-btn-ghost">New discussion</button>
+      <div class="buttons">
+        <button type="submit" class="button primary">Open chat</button>
+        <button type="button" id="chats-start" class="button">New discussion</button>
       </div>
     </form>
 
-    <section class="discuss-card" id="chats-inbox-card" hidden>
+    <section class="window discuss-card" id="chats-inbox-card" hidden>
       <h2>Inbox</h2>
       <div id="chats-inbox" class="chats-saved"></div>
     </section>
 
-    <section class="discuss-card">
+    <section class="window discuss-card">
       <h2>On this device</h2>
       <div id="chats-saved" class="chats-saved"></div>
     </section>
   </main>
+  <script src="./assets/js/ui/board.js" type="module"></script>
+  <script src="./assets/js/ui/windows.js" type="module"></script>
   <script type="module">
     import { initChatsPage } from './assets/js/ui/discuss-chat.js';
     initChatsPage();

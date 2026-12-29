@@ -1,0 +1,678 @@
+main {
+  display: grid;
+  gap: var(--gap);
+}
+
+/* The first screen. The space under it shows the board. */
+.first {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(380px, 0.8fr) minmax(0, 1fr) minmax(210px, 0.42fr);
+  grid-template-areas: 'me latest latest' 'me skills contact';
+  gap: var(--gap);
+  height: clamp(640px, calc(100svh - var(--bar) - var(--gap) * 3 - 130px), 860px);
+  margin-bottom: 170px;
+}
+
+/* It looks like a console. */
+.me {
+  grid-area: me;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 28px 28px;
+  font-family: 'M PLUS 1 Code', ui-monospace, monospace;
+  font-size: clamp(0.9rem, 0.5rem + 0.5vw, 1.12rem);
+}
+
+.command {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.command::before {
+  content: '~ $ ';
+  color: var(--accent);
+}
+
+.command:not(:first-child) {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.me-name {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatar {
+  width: 124px;
+  height: 124px;
+  border-radius: 12px;
+}
+
+.me-name p {
+  color: var(--quiet);
+  line-height: 1.45;
+}
+
+.me li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.me li + li {
+  margin-top: 4px;
+}
+
+.me li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.latest {
+  grid-area: latest;
+  display: grid;
+  grid-template-columns: minmax(230px, 0.5fr) minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.latest-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 28px;
+}
+
+.latest-text h2 {
+  font-size: 2.1rem;
+}
+
+.latest-picture {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.latest-picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  transition: transform 0.6s var(--smooth);
+}
+
+.latest-picture:hover img {
+  transform: scale(1.025);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.links a,
+.contact li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.links a {
+  color: var(--accent);
+}
+
+.links a:hover {
+  color: var(--text);
+}
+
+.skills {
+  grid-area: skills;
+  padding: 22px 28px;
+}
+
+.skills dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 7px 20px;
+}
+
+.skills dt {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.skills dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 18px;
+}
+
+.skills dd span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.skills .icon {
+  width: 17px;
+  height: 17px;
+  color: var(--quiet);
+}
+
+.contact {
+  grid-area: contact;
+  padding: 22px 28px;
+}
+
+.contact ul {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0 14px;
+}
+
+.contact .icon {
+  color: var(--accent);
+}
+
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--quiet);
+  font-size: 0.95rem;
+}
+
+.status {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #8a94a8;
+}
+
+.status.online {
+  background: #6fcf97;
+}
+
+.status.idle {
+  background: #f0c25e;
+}
+
+.status.dnd {
+  background: #ef7088;
+}
+
+/* discord-helper.js fills it with what I do right now. */
+.about-glass {
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.about-glass.is-visible {
+  opacity: 1;
+}
+
+.about-glass-activity {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.about-glass-activity-img {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.about-glass-activity-text,
+.about-glass-activity-subtitle {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.about-glass-activity-subtitle {
+  color: var(--quiet);
+}
+
+.about-glass-link-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.about-glass-activity-link-disabled {
+  display: none;
+}
+
+/* projects */
+.projects {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.5fr) minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.project-list,
+.project-view {
+  height: clamp(620px, calc(100svh - var(--bar) - var(--gap) * 3), 900px);
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0 8px;
+}
+
+.project-list h2 {
+  padding: 0 26px;
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 10px 0 12px;
+  padding: 0 16px;
+}
+
+.project-filters button {
+  padding: 4px 10px;
+  border-radius: 9px;
+  color: var(--quiet);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.project-filters button:hover {
+  color: var(--text);
+}
+
+.project-filters [aria-pressed='true'] {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.project-rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hover) transparent;
+}
+
+.project-rows button {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 6px 12px 6px 6px;
+  border-radius: 11px;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.project-rows button:focus-visible {
+  outline-offset: -2px;
+  border-radius: 11px;
+}
+
+.project-rows button:hover {
+  background: color-mix(in srgb, var(--hover) 50%, transparent);
+}
+
+.project-rows [aria-pressed='true'] {
+  background: var(--hover);
+}
+
+.project-rows img {
+  width: 68px;
+  height: 40px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.project-view {
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hover) transparent;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-bottom: 24px;
+}
+
+.project-view.has-list .project:not(.picked) {
+  display: none;
+}
+
+.project-view.used .picked {
+  animation: open 0.4s var(--smooth);
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.project-media {
+  flex: 1 1 340px;
+  position: relative;
+  min-height: 260px;
+  margin-bottom: 20px;
+  background: var(--board-one);
+}
+
+.project-media > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.project-media .whole {
+  object-fit: contain;
+}
+
+.project > :not(.project-media) {
+  margin-inline: 28px;
+}
+
+.project h3 {
+  font-size: 1.8rem;
+}
+
+.project > p {
+  max-width: 78ch;
+  margin-top: 8px;
+}
+
+.project .made-with {
+  color: var(--quiet);
+  font-size: 0.95rem;
+}
+
+.project .links {
+  margin-top: 14px;
+}
+
+.collabs {
+  padding: 24px 28px 28px;
+}
+
+.collabs ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px 20px;
+  margin-top: 18px;
+}
+
+.collabs li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.collabs .icon,
+.collabs img {
+  width: 26px;
+  height: 26px;
+}
+
+.collabs .icon {
+  color: var(--accent);
+}
+
+.collabs img {
+  width: 42px;
+  height: auto;
+  margin: -4px 0;
+}
+
+/* The Sanrio picture is white. */
+:root[data-side='white'] .collabs img {
+  filter: invert(1);
+}
+
+/* the hire window */
+.hire {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 28px 30px 30px;
+  overflow: auto;
+  border: 0;
+  background: var(--back);
+  color: var(--text);
+}
+
+.hire[open] {
+  animation: pop 0.3s var(--smooth);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.hire::backdrop {
+  background: color-mix(in srgb, var(--board-one) 62%, transparent);
+}
+
+.hire-close {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  top: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.hire-close:hover {
+  background: var(--hover);
+}
+
+.hire-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.hire-field {
+  display: grid;
+  gap: 6px;
+}
+
+.hire-contacts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hire-contacts legend {
+  padding: 0;
+}
+
+.hire-hint {
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+
+.hire-input-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+}
+
+.hire-budget-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.hire-budget-inline input {
+  width: 120px;
+}
+
+.hire-budget-optional {
+  color: var(--quiet);
+}
+
+/* People do not see this field, only bots fill it. */
+.hire-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 1240px) {
+  .first {
+    grid-template: auto auto auto / minmax(0, 0.95fr) minmax(0, 1fr);
+    grid-template-areas: 'me latest' 'me skills' 'contact contact';
+    height: auto;
+    margin-bottom: 120px;
+  }
+
+  .latest {
+    grid-template: auto 220px / minmax(0, 1fr);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 26px;
+  }
+
+  .contact ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 0;
+  }
+
+  .about-glass {
+    margin: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .first {
+    grid-template: none / minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+
+  .me,
+  .latest,
+  .skills,
+  .contact {
+    grid-area: auto;
+  }
+
+  .project-view {
+    order: 1;
+    height: auto;
+    min-height: 0;
+  }
+
+  .project-list {
+    order: 2;
+    height: auto;
+  }
+
+  .project-rows {
+    overflow: visible;
+  }
+
+  .project-media {
+    flex: none;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .project {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .me-name {
+    gap: 16px;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .project-filters {
+    padding: 0 14px;
+  }
+
+  .project-filters button {
+    padding: 4px 8px;
+    font-size: 0.97rem;
+  }
+
+  .me,
+  .latest-text,
+  .skills,
+  .contact,
+  .collabs {
+    padding-inline: 22px;
+  }
+
+  .skills dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .skills dd {
+    margin-bottom: 10px;
+  }
+
+  .collabs ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project > :not(.project-media) {
+    margin-inline: 22px;
+  }
+
+  .hire {
+    padding: 24px 20px;
+  }
+}

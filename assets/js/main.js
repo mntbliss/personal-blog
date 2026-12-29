@@ -13,10 +13,23 @@ let discordHelper = null;
 const DISCORD_REFRESH_MS = 5 * 60 * 1000;
 const INTRO_SETTLE_MS = 4000;
 
+const STATUS_TEXTS = {
+    online: 'online on discord',
+    idle: 'away on discord',
+    dnd: 'busy on discord',
+    offline: 'offline on discord',
+};
+
+function showStatus(status) {
+    document.getElementById('status-text').textContent = STATUS_TEXTS[status] ?? STATUS_TEXTS.offline;
+    document.getElementById('status-line').hidden = false;
+}
+
 function applyDiscordPresence(data) {
     if (isNullOrEmpty(data)) return;
     discordHelper = new DiscordHelper(data);
     discordHelper.InitializeDiscord();
+    showStatus(discordHelper.GetDiscordStatus());
     discordHelper.InitializeAboutGlass();
     discordHelper.InitializeLeaftubeCard();
 }
@@ -35,10 +48,8 @@ async function refreshDiscordPresence() {
 }
 
 function startDiscordPresenceLoop() {
-    setTimeout(() => {
-        refreshDiscordPresence();
-        setInterval(refreshDiscordPresence, DISCORD_REFRESH_MS);
-    }, INTRO_SETTLE_MS);
+    refreshDiscordPresence();
+    setInterval(refreshDiscordPresence, DISCORD_REFRESH_MS);
 }
 
 startDiscordPresenceLoop();
