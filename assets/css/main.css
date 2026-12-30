@@ -167,6 +167,11 @@ video {
   backdrop-filter: blur(16px);
 }
 
+/* Without this the page jumps up when one opens. */
+dialog.window {
+  position: fixed;
+}
+
 .window::before,
 .window::after {
   content: '';

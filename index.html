@@ -98,7 +98,7 @@
         <ul>
           <li><a href="https://t.me/eepyloser" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/telegram.svg)"></i>telegram</a></li>
           <li><a href="mailto:mntbliss@pm.me"><i class="icon" style="mask-image: url(./assets/images/email.svg)"></i>email</a></li>
-          <li><a href="https://github.com/limelight-mint" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a></li>
+          <li><a href="https://github.com/mntbliss" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a></li>
         </ul>
         <p class="status-line" id="status-line" hidden><span class="status" id="status-dot"></span><span id="status-text"></span></p>
         <div class="about-glass" id="about-glass" hidden></div>
@@ -106,158 +106,200 @@
     </div>
 
     <div class="projects" id="projects" data-spot="#projects">
-      <section class="window project-list">
-        <h2>projects</h2>
-        <div class="project-filters" role="group" aria-label="filter projects">
-          <button type="button" data-filter="all" aria-pressed="true">all</button>
-          <button type="button" data-filter="games" aria-pressed="false">games</button>
-          <button type="button" data-filter="mods" aria-pressed="false">mods</button>
-          <button type="button" data-filter="frontend" aria-pressed="false">frontend</button>
-          <button type="button" data-filter="backend" aria-pressed="false">backend</button>
-        </div>
-        <div class="project-rows" id="project-rows"></div>
+      <section class="best" aria-label="best projects">
+        <article class="sweet" id="hattoribattleclash">
+          <div class="sweet-text">
+            <h2>Hattori: Battle Clash</h2>
+            <p>An online ninja fighting game for phones. Craft your own shurikens and fight other players.</p>
+            <p class="sweet-part">Senior fullstack developer for 4 years, in a team of 12</p>
+            <div class="buttons">
+              <a class="button" href="https://play.google.com/store/apps/details?id=com.hattorigame.Hattori2" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/android.svg)"></i>google play</a>
+              <a class="button" href="https://apps.apple.com/us/app/hattori-battle-clash/id6742995620" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/apple.svg)"></i>app store</a>
+            </div>
+            <p class="made-with">Unity, C#, Entity Component System, PostgreSQL, Redis, Kafka, RabbitMQ, Docker</p>
+          </div>
+          <div class="screen phone"><video src="./assets/videos/projects/hattoribattleclash.mp4" poster="./assets/images/projects/hattoribattleclash.webp" muted loop playsinline preload="none"></video></div>
+          <p class="sweet-result"><strong>35%</strong>less server traffic</p>
+        </article>
+        <article class="sweet" id="hellokittygoodnight">
+          <div class="sweet-text">
+            <h2>Hello Kitty: Good Night</h2>
+            <p>A bedtime game for toddlers with Hello Kitty and friends.</p>
+            <p class="sweet-part">Built fully from scratch, with ads and an analytics dashboard</p>
+            <div class="buttons">
+              <a class="button" href="https://play.google.com/store/apps/details?id=com.psv.hello_kitty.good_night" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/android.svg)"></i>google play</a>
+              <a class="button" href="https://apps.apple.com/us/app/hello-kitty-good-night-tale/id1566525334" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/apple.svg)"></i>app store</a>
+            </div>
+            <p class="made-with">Unity, C#, Unity Ads, Addressables, DOTween, Cinemachine</p>
+          </div>
+          <div class="screen wide"><video src="./assets/videos/projects/hellokittygoodnight.mp4" poster="./assets/images/projects/hellokittygoodnight.webp" muted loop playsinline preload="none"></video></div>
+          <p class="sweet-result"><strong>2 months</strong>from an empty project to the stores</p>
+        </article>
+        <article class="sweet" id="funkymonkeys">
+          <div class="sweet-text">
+            <h2>Funky Monkeys</h2>
+            <p>A fruit puzzle you play against friends, right in the browser or in Telegram.</p>
+            <p class="sweet-part">Senior Unity developer for 2 years, in a team of 2</p>
+            <p class="made-with">Unity, C#, WebGL, JavaScript, React, Telegram API</p>
+          </div>
+          <div class="screen phone"><video src="./assets/videos/projects/funkymonkeys.mp4" poster="./assets/images/projects/funkymonkeys.webp" muted loop playsinline preload="none"></video></div>
+          <p class="sweet-result"><strong>3 months</strong>to rebuild the whole game for the web</p>
+        </article>
+        <article class="sweet" id="leaftube">
+          <div class="sweet-text">
+            <h2>leaftube</h2>
+            <p>A cozy YouTube Music player for Windows, with videos and a tiny player in the taskbar.</p>
+            <p class="sweet-part">My own app, from the design to the code</p>
+            <div class="buttons">
+              <a class="button" href="https://leaftube.bliss.moe" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
+              <a class="button" href="https://github.com/mntbliss/leaftube-" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
+            </div>
+            <p class="made-with">C#, WinUI 3, WebView2, JavaScript, CSS, Discord Rich Presence</p>
+          </div>
+          <div class="screen wide"><img src="./assets/images/projects/leaftube.webp" alt="" loading="lazy" /></div>
+          <p class="sweet-result"><strong>0 ads</strong>and no trackers</p>
+        </article>
       </section>
 
-      <section class="window project-view" id="project-view" aria-label="picked project" aria-live="polite">
-        <article class="project" id="leaftube" data-category="frontend">
-          <div class="project-media"><img src="./assets/images/projects/leaftube.webp" width="1266" height="793" alt="leaftube in the ocean theme" loading="lazy" /></div>
-          <h3>leaftube</h3>
-          <p>YouTube Music player for Windows (videos too!). No ads, no trackers, a tiny player in the taskbar, and friends can join your song from Discord. Remade from Electron to native C#.</p>
-          <p class="made-with">C#, WinUI 3, WebView2, CSS, JavaScript, Discord Rich Presence</p>
-          <p class="links">
-            <a href="https://leaftube.bliss.moe" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
-            <a href="https://github.com/mntbliss/leaftube-" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
-          </p>
-        </article>
-        <article class="project" id="packetsniff" data-category="mods games backend">
-          <div class="project-media"><video src="./assets/videos/projects/packetsniff.mp4" poster="./assets/images/projects/packetsniff.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Aion 2 DPS Meter</h3>
-          <p>NC Soft Packet sniffer for Aion 2 which shows your pets, your and your party and players around damage. Also tracks time to in-game events with built-in notifications.</p>
-          <p class="made-with">C#, C++, Assembly, Wireshark, Postman</p>
-          <p class="links">
-            <a href="https://store.steampowered.com/app/3393110/AION_2/" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/steam.svg)"></i>steam</a>
-            <a href="https://aion2tracker.com" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
-          </p>
-        </article>
-        <article class="project" id="ui" data-category="mods games">
-          <div class="project-media"><video src="./assets/videos/projects/ui.mp4" poster="./assets/images/projects/ui.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Deadlock</h3>
-          <p>Deadlock UI and damage ticker for better and more clean visuals, un-injectable, bakes meshes and textures, improved optimisation</p>
-          <p class="made-with">UI + CSS, JS, TS, Powershell, Mesh/texture baking</p>
-          <p class="links">
-            <a href="https://store.steampowered.com/app/1422450/Deadlock/" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/steam.svg)"></i>steam</a>
-            <a href="https://github.com/mntbliss/Deadlock-QoL-HUD-Mod" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
-          </p>
-        </article>
-        <article class="project" id="vin-decoder" data-category="frontend backend">
-          <div class="project-media"><video src="./assets/videos/projects/vin-decoder.mp4" poster="./assets/images/projects/vin-decoder.webp" muted loop playsinline preload="none"></video></div>
-          <h3>VIN Decoder</h3>
-          <p>Decoder for VIN codes (for checking vehicles data)</p>
-          <p class="made-with">React, NodeJS, NHCLA API, Docker, CSS, Vercel</p>
-          <p class="links">
-            <a href="https://vin-decoder-fawn.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
-            <a href="https://github.com/mntbliss/vin-decoder" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
-          </p>
-        </article>
-        <article class="project" id="vocaloid-guesser" data-category="frontend backend">
-          <div class="project-media"><video src="./assets/videos/projects/vocaloid-guesser.mp4" poster="./assets/images/projects/vocaloid-guesser.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Vocaloid Guesser</h3>
-          <p>Guess the song website for Vocaloid, UTAU and SynthV singers</p>
-          <p class="made-with">Vue3, NodeJS, Pinia, Youtube API, Docker, CSS, Cloudflare</p>
-          <p class="links">
-            <a href="https://vocaloid.minty.bar" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
-            <a href="https://github.com/mntbliss/vocaloid-guesser" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
-          </p>
-        </article>
-        <article class="project" id="mintybar" data-category="frontend backend">
-          <div class="project-media"><video src="./assets/videos/projects/mintybar.mp4" poster="./assets/images/projects/mintybar.webp" muted loop playsinline preload="none"></video></div>
-          <h3>minty.bar</h3>
-          <p>Minty Universe platform for users to track their inventory and time in our games and receive rewards. Community-driven place.</p>
-          <p class="made-with">JavaScript front end, TypeScript + Express.js backend, Zod, Auth Supabase, Firebase Storage, Vue3, NodeJS, Pinia, CSS, Cloudflare</p>
-          <p class="links">
-            <a href="https://minty.bar" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
-          </p>
-        </article>
-        <article class="project" id="hattoribattleclash" data-category="games backend">
-          <div class="project-media"><video src="./assets/videos/projects/hattoribattleclash.mp4" poster="./assets/images/projects/hattoribattleclash.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Hattori: Battle Clash</h3>
-          <p>Online mobile PvP with 3D MMORPG battler mechanics. Craft and throw shurikens, harpoon players, loot the regions, create your own shurikens.</p>
-          <p class="made-with">C#, Unity, Entity Component System, RabbitMQ, Docker, Redis, PostgreSQL, Kafka, Clickhouse + Firebase (Google Console)</p>
-          <p class="links">
-            <a href="https://play.google.com/store/apps/details?id=com.hattorigame.Hattori2" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/android.svg)"></i>google play</a>
-            <a href="https://apps.apple.com/us/app/hattori-battle-clash/id6742995620" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/apple.svg)"></i>app store</a>
-          </p>
-        </article>
-        <article class="project" id="hattorip2e" data-category="frontend backend">
-          <div class="project-media"><video src="./assets/videos/projects/hattorip2e.mp4" poster="./assets/images/projects/hattorip2e.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Hattori: Play2Earn App</h3>
-          <p>Telegram Application to track your progress in game, participate in events, and competing with other players for rewards and tokens.</p>
-          <p class="made-with">TypeScript, React, Express.js, NodeJS, RabbitMQ, Redis, PostgreSQL, Telegram API</p>
-          <p class="links">
-            <a href="https://playhattori.io" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
-            <a href="https://t.me/hattoribot" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/telegram.svg)"></i>telegram</a>
-          </p>
-        </article>
-        <article class="project" id="aion2tracker" data-category="frontend mods">
-          <div class="project-media"><video src="./assets/videos/projects/aion2tracker.mp4" poster="./assets/images/projects/aion2tracker.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Aion 2 Tracker</h3>
-          <p>Online timers and daily TODO tracker for online MMORPG Aion 2</p>
-          <p class="made-with">Vue2, JavaScript, CSS, HTML, Cloudflare</p>
-          <p class="links">
-            <a href="https://aion2tracker.com" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
-          </p>
-        </article>
-        <article class="project" id="funkymonkeys" data-category="games frontend">
-          <div class="project-media"><video src="./assets/videos/projects/funkymonkeys.mp4" poster="./assets/images/projects/funkymonkeys.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Funky Monkeys</h3>
-          <p>Online PvP match-3 game integrated in browser (WebGL) and Telegram Web App with all the benefits of telegram (stars, TON bets to fight with friends, etc.)</p>
-          <p class="made-with">C#, Unity, Webgl + JS, Telegram API, React</p>
-        </article>
-        <article class="project" id="tsuchushop" data-category="frontend backend">
-          <div class="project-media"><video src="./assets/videos/projects/tsuchushop.mp4" poster="./assets/images/projects/tsuchushop.webp" muted loop playsinline preload="none"></video></div>
-          <h3>@tsuchu Shop</h3>
-          <p>Art website of an artist (@tsuchu) to place orders and receive order details in all social media DMs directly.</p>
-          <p class="made-with">React, TypeScript, Discord API, Telegram API, Skrill API</p>
-        </article>
-        <article class="project" id="eremite" data-category="mods backend">
-          <div class="project-media"><video class="whole" src="./assets/videos/projects/eremite.mp4" poster="./assets/images/projects/eremite.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Discord Genshin Bot</h3>
-          <p>Bot that can gift Welkin Moon (yes, in-game*), pull wishes with custom characters, sacrifice waifus for Primogems, do !daily, !travel across Teyvat, visit Dori !shop.</p>
-          <p class="made-with">C#, Moogold API, Entity Framework, DSharp, Discord API, Discord Webhooks</p>
-          <p class="links">
-            <a href="https://mentally-stable.gitbook.io/eremite" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
-            <a href="https://github.com/limelight-mint/Eremite" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
-          </p>
-        </article>
-        <article class="project" id="hellokittygoodnight" data-category="games">
-          <div class="project-media"><video src="./assets/videos/projects/hellokittygoodnight.mp4" poster="./assets/images/projects/hellokittygoodnight.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Hello Kitty: Good Night</h3>
-          <p>Educational game for toddlers with Hello Kitty and friends.</p>
-          <p class="made-with">C#, Unity, Unity ADS, DOTween, LeanTween, Adressables, AssetBundles, Cinemachine, ADS API</p>
-          <p class="links">
-            <a href="https://play.google.com/store/apps/details?id=com.psv.hello_kitty.good_night" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/android.svg)"></i>google play</a>
-            <a href="https://apps.apple.com/us/app/hello-kitty-good-night-tale/id1566525334" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/apple.svg)"></i>app store</a>
-          </p>
-        </article>
-        <article class="project" id="gitlabbot" data-category="backend">
-          <div class="project-media"><video src="./assets/videos/projects/gitlabbot.mp4" poster="./assets/images/projects/gitlabbot.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Discord Gitlab Bot</h3>
-          <p>Bot that pings and invites to thread people from Gitlab. Creates threads for PR, merges, comments, etc. This way you can check opened branches and comments from your discord right away, even without VPN.</p>
-          <p class="made-with">C#, Gitlab API, Entity Framework, DSharp, Discord API, Discord Webhooks</p>
-          <p class="links">
-            <a href="https://github.com/limelight-mint/Git-Discord-Webhook-Helper" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
-          </p>
-        </article>
-        <article class="project" id="kidecatsgoodnight" data-category="games">
-          <div class="project-media"><video src="./assets/videos/projects/kidecatsgoodnight.mp4" poster="./assets/images/projects/kidecatsgoodnight.webp" muted loop playsinline preload="none"></video></div>
-          <h3>Kid-e-Cats: Bedtime Stories</h3>
-          <p>Educational game for toddlers with Kid-e-Cats characters.</p>
-          <p class="made-with">C#, Unity, Unity ADS, DOTween, LeanTween, Adressables, AssetBundles, Cinemachine, ADS API</p>
-          <p class="links">
-            <a href="https://play.google.com/store/apps/details?id=com.cats.bedtime_stories" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/android.svg)"></i>google play</a>
-            <a href="https://apps.apple.com/us/app/kid-e-cats-bedtime-stories/id1568107572" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/apple.svg)"></i>app store</a>
-          </p>
-        </article>
+      <section class="window more">
+        <div class="more-top">
+          <h2>more projects</h2>
+          <div class="filters" id="filters" role="group" aria-label="filter projects">
+            <button type="button" data-filter="all" aria-pressed="true">all</button>
+            <button type="button" data-filter="games" aria-pressed="false">games</button>
+            <button type="button" data-filter="websites" aria-pressed="false">websites</button>
+            <button type="button" data-filter="apps" aria-pressed="false">apps</button>
+            <button type="button" data-filter="bots" aria-pressed="false">bots</button>
+          </div>
+        </div>
+        <div class="more-grid" id="more-grid">
+          <article class="small" id="kidecatsgoodnight" data-kind="games">
+            <div class="screen wide"><video src="./assets/videos/projects/kidecatsgoodnight.mp4" poster="./assets/images/projects/kidecatsgoodnight.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">Kid-e-Cats: Bedtime Stories</button></h3>
+            <p>A bedtime game for toddlers with the cats from the cartoon.</p>
+            <div class="small-more">
+              <p class="sweet-part">Unity developer in a team of 2, from the prototype to the stores</p>
+              <div class="buttons">
+                <a class="button" href="https://play.google.com/store/apps/details?id=com.cats.bedtime_stories" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/android.svg)"></i>google play</a>
+                <a class="button" href="https://apps.apple.com/us/app/kid-e-cats-bedtime-stories/id1568107572" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/apple.svg)"></i>app store</a>
+              </div>
+              <p class="made-with">Unity, C#, Spine, Unity Ads, Addressables, DOTween, Cinemachine</p>
+            </div>
+          </article>
+          <article class="small" id="mintybar" data-kind="websites">
+            <div class="screen wide"><video src="./assets/videos/projects/mintybar.mp4" poster="./assets/images/projects/mintybar.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">minty.bar</button></h3>
+            <p>A place where players see their items and playtime, and get rewards.</p>
+            <div class="small-more">
+              <div class="buttons">
+                <a class="button" href="https://minty.bar" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
+              </div>
+              <p class="made-with">Vue, TypeScript, Express.js, NodeJS, Pinia, Zod, Supabase, Firebase, Cloudflare</p>
+            </div>
+          </article>
+          <article class="small" id="tsuchushop" data-kind="websites">
+            <div class="screen wide"><video src="./assets/videos/projects/tsuchushop.mp4" poster="./assets/images/projects/tsuchushop.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">@tsuchu Shop</button></h3>
+            <p>An artist's shop. New orders go straight to the artist's messages.</p>
+            <div class="small-more">
+              <p class="made-with">React, TypeScript, Discord API, Telegram API, Skrill API</p>
+            </div>
+          </article>
+          <article class="small" id="hattorip2e" data-kind="apps">
+            <div class="screen phone"><video src="./assets/videos/projects/hattorip2e.mp4" poster="./assets/images/projects/hattorip2e.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">Hattori: Play2Earn App</button></h3>
+            <p>A Telegram app to follow your game, join events and compete for rewards.</p>
+            <div class="small-more">
+              <div class="buttons">
+                <a class="button" href="https://playhattori.io" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
+                <a class="button" href="https://t.me/hattoribot" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/telegram.svg)"></i>telegram</a>
+              </div>
+              <p class="made-with">React, TypeScript, Express.js, NodeJS, RabbitMQ, Redis, PostgreSQL, Telegram API</p>
+            </div>
+          </article>
+          <article class="small" id="vocaloid-guesser" data-kind="websites">
+            <div class="screen wide"><video src="./assets/videos/projects/vocaloid-guesser.mp4" poster="./assets/images/projects/vocaloid-guesser.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">Vocaloid Guesser</button></h3>
+            <p>Listen to a few seconds and guess the song.</p>
+            <div class="small-more">
+              <div class="buttons">
+                <a class="button" href="https://vocaloid.minty.bar" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
+                <a class="button" href="https://github.com/mntbliss/vocaloid-guesser" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
+              </div>
+              <p class="made-with">Vue, NodeJS, Pinia, YouTube API, Docker, Cloudflare</p>
+            </div>
+          </article>
+          <article class="small" id="aion2tracker" data-kind="websites">
+            <div class="screen wide"><video src="./assets/videos/projects/aion2tracker.mp4" poster="./assets/images/projects/aion2tracker.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">Aion 2 Tracker</button></h3>
+            <p>Timers and a daily to-do list for players of Aion 2.</p>
+            <div class="small-more">
+              <div class="buttons">
+                <a class="button" href="https://aion2tracker.com" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
+              </div>
+              <p class="made-with">Vue, JavaScript, CSS, Cloudflare</p>
+            </div>
+          </article>
+          <article class="small" id="vin-decoder" data-kind="websites">
+            <div class="screen wide"><video src="./assets/videos/projects/vin-decoder.mp4" poster="./assets/images/projects/vin-decoder.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">VIN Decoder</button></h3>
+            <p>Type a car's VIN code and see everything about the car.</p>
+            <div class="small-more">
+              <div class="buttons">
+                <a class="button" href="https://vin-decoder-fawn.vercel.app/" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
+                <a class="button" href="https://github.com/mntbliss/vin-decoder" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
+              </div>
+              <p class="made-with">React, NodeJS, Docker, CSS, Vercel</p>
+            </div>
+          </article>
+          <article class="small" id="gitlabbot" data-kind="bots">
+            <div class="screen wide"><video src="./assets/videos/projects/gitlabbot.mp4" poster="./assets/images/projects/gitlabbot.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">Discord Gitlab Bot</button></h3>
+            <p>Tells the team in Discord about new code and comments right away.</p>
+            <div class="small-more">
+              <div class="buttons">
+                <a class="button" href="https://github.com/limelight-mint/Git-Discord-Webhook-Helper" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
+              </div>
+              <p class="made-with">C#, Gitlab API, Discord API, Entity Framework, DSharp</p>
+            </div>
+          </article>
+          <article class="small" id="eremite" data-kind="bots">
+            <div class="screen wide"><video src="./assets/videos/projects/eremite.mp4" poster="./assets/images/projects/eremite.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">Discord Genshin Bot</button></h3>
+            <p>A small game inside Discord: collect characters, travel and win gifts.</p>
+            <div class="small-more">
+              <div class="buttons">
+                <a class="button" href="https://mentally-stable.gitbook.io/eremite" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
+                <a class="button" href="https://github.com/limelight-mint/Eremite" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
+              </div>
+              <p class="made-with">C#, Entity Framework, DSharp, Discord API, Moogold API</p>
+            </div>
+          </article>
+          <article class="small" id="ui" data-kind="games">
+            <div class="screen wide"><video src="./assets/videos/projects/ui.mp4" poster="./assets/images/projects/ui.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">Deadlock</button></h3>
+            <p>A cleaner and lighter screen for the game Deadlock.</p>
+            <div class="small-more">
+              <div class="buttons">
+                <a class="button" href="https://store.steampowered.com/app/1422450/Deadlock/" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/steam.svg)"></i>steam</a>
+                <a class="button" href="https://github.com/mntbliss/Deadlock-QoL-HUD-Mod" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/github.svg)"></i>github</a>
+              </div>
+              <p class="made-with">CSS, JavaScript, TypeScript, PowerShell, mesh and texture baking</p>
+            </div>
+          </article>
+          <article class="small" id="packetsniff" data-kind="apps">
+            <div class="screen wide"><video src="./assets/videos/projects/packetsniff.mp4" poster="./assets/images/projects/packetsniff.webp" muted loop playsinline preload="none"></video></div>
+            <h3><button type="button">Aion 2 DPS Meter</button></h3>
+            <p>Shows how well everyone in the party fights and reminds about events.</p>
+            <div class="small-more">
+              <div class="buttons">
+                <a class="button" href="https://store.steampowered.com/app/3393110/AION_2/" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/steam.svg)"></i>steam</a>
+                <a class="button" href="https://aion2tracker.com" target="_blank" rel="noopener noreferrer"><i class="icon" style="mask-image: url(./assets/images/globe.svg)"></i>website</a>
+              </div>
+              <p class="made-with">C#, C++, Assembly, Wireshark, Postman</p>
+            </div>
+          </article>
+        </div>
       </section>
     </div>
 
@@ -282,6 +324,11 @@
       </ul>
     </section>
   </main>
+
+  <dialog class="window details" id="details" aria-labelledby="details-name">
+    <button type="button" class="details-close" aria-label="close">&times;</button>
+    <div id="details-body"></div>
+  </dialog>
 
   <dialog class="window hire" id="hire-modal" aria-labelledby="hire-modal-title">
     <button type="button" class="hire-close" data-hire-close aria-label="close">&times;</button>
@@ -351,7 +398,7 @@
 
   <script src="./assets/js/ui/board.js" type="module"></script>
   <script src="./assets/js/ui/windows.js" type="module"></script>
-  <script src="./assets/js/ui/project-list.js" type="module"></script>
+  <script src="./assets/js/ui/projects.js" type="module"></script>
   <script src="./assets/js/ui/hire-modal.js" type="module"></script>
   <script src="./assets/js/ui/discuss-notify.js" type="module"></script>
   <script src="./assets/js/main.js" type="module"></script>
